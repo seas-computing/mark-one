@@ -1,5 +1,7 @@
 The following example shows the usage of the TabList and TabListItem components with a StyledNav and StyledLink component.
 
+Use a single link as the direct child of each TabListItem to make the entire tab clickable, including the space around the label. The gap between tabs remains outside the link.
+
 The TabList component, along with the TabListItem components where the `isActive` prop is equal to false, are set up to have a background color `transparent`. Since the StyledNav has a background color of `theme.color.background.subtle` (from our MarkOneTheme), we see this background color across most of our tab list. When `isActive` is true for a TabListItem component, the background is `theme.color.background.light`.
 
 ```jsx

@@ -16,6 +16,22 @@ describe('TabListItem Component', function () {
     ));
   });
   describe('Tab Item', function () {
+    it('extends a direct link over the padding of an active or inactive tab', function () {
+      const { getAllByRole: findAll } = render(
+        <TabList>
+          <TabListItem><a href="#courses">Courses</a></TabListItem>
+          <TabListItem isActive><a href="#calendar">Calendar</a></TabListItem>
+        </TabList>
+      );
+      const links = findAll('link');
+      strictEqual(links.length, 2);
+      links.forEach((link) => {
+        const style = window.getComputedStyle(link);
+        strictEqual(style.display, 'block');
+        strictEqual(style.padding, '0.5rem 1rem');
+        strictEqual(style.margin, '-0.5rem -1rem');
+      });
+    });
     it('renders its children', function () {
       const tabItems = getAllByRole('tab');
       strictEqual(tabItems.length, 3);

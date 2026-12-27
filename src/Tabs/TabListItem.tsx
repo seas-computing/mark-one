@@ -18,6 +18,11 @@ const TabListItemBox = styled.div<TabListItemProps>`
   color: ${fromTheme('color', 'text', 'dark')};
   display: inline-block;
   padding: 0.5rem 1rem;
+  & > a:only-child {
+    display: block;
+    margin: -0.5rem -1rem;
+    padding: 0.5rem 1rem;
+  }
   &:hover {
     border: ${fromTheme('border', 'hairline')};
     border-bottom: ${({ isActive }) => (isActive ? '1px solid transparent' : 'none')};
@@ -26,8 +31,7 @@ const TabListItemBox = styled.div<TabListItemProps>`
 `;
 
 const TabListItemWrapper = styled.li`
-  margin-bottom: -1px;
-  padding: 0 1em;
+  margin: 0 1em -1px;
 `;
 const TabListItem:
 FunctionComponent<TabListItemProps> = (props): ReactElement => {
