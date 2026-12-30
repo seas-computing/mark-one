@@ -1,18 +1,16 @@
 import { Form } from 'Forms';
 import { strictEqual } from 'assert';
 import React from 'react';
-import { SinonStub, stub } from 'sinon';
+import { spy, stub } from 'sinon';
 import {
   fireEvent,
   render,
 } from 'test-utils';
 
 describe('Form', function () {
-  let form: HTMLFormElement;
-  let submitStub: SinonStub;
-
-  beforeEach(function () {
-    submitStub = stub();
+  it('handles submission without passing submitHandler to the DOM', function () {
+    const errors = spy(console, 'error');
+    const submitStub = stub();
     const renderResult = render(
       <Form
         id="testForm"
@@ -20,12 +18,17 @@ describe('Form', function () {
         submitHandler={submitStub}
       />
     );
-    form = renderResult.getByRole('form') as HTMLFormElement;
+    const form = renderResult.getByRole('form', { name: 'Test Form' });
+    const warned = errors.getCalls().some(({ args }) => (
+      args.join(' ').includes('submitHandler')
+    ));
+    strictEqual(warned, false);
+    strictEqual(fireEvent.submit(form), false);
+    strictEqual(submitStub.calledOnce, true);
   });
-  describe('submitHandler', function () {
-    it('is called when the form is submitted', function () {
-      fireEvent.submit(form);
-      strictEqual(submitStub.called, true);
-    });
+
+  it('prevents default submission without a submitHandler', function () {
+    const { getByRole } = render(<Form id="testForm" label="Test Form" />);
+    strictEqual(fireEvent.submit(getByRole('form')), false);
   });
 });
