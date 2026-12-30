@@ -26,7 +26,9 @@ export interface TableRowProps {
   noHighlight?: boolean;
 }
 
-const StyledTableRow = styled.tr<TableRowProps>`
+const StyledTableRow = styled.tr.withConfig({
+  shouldForwardProp: (prop) => prop !== 'isStriped' && prop !== 'noHighlight',
+})<TableRowProps>`
   background: ${({ theme, isStriped }): string => (
     isStriped
       ? theme.color.background.subtle

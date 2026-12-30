@@ -10,7 +10,9 @@ export interface TableHeadProps {
   children: TableRow | TableRow[];
 }
 
-const StyledTableHead = styled.thead<TableHeadProps>`
+const StyledTableHead = styled.thead.withConfig({
+  shouldForwardProp: (prop) => prop !== 'isSticky',
+})<TableHeadProps>`
   background-color: ${fromTheme('color', 'background', 'medium')};
   ${({ isSticky }) => (isSticky && `
     position: sticky;

@@ -22,7 +22,9 @@ export interface TableHeadingCellProps {
   scope?: 'col' | 'colgroup' | 'auto';
 }
 
-const StyledTableHeadingCell = styled.th<TableHeadingCellProps>`
+const StyledTableHeadingCell = styled.th.withConfig({
+  shouldForwardProp: (prop) => prop !== 'backgroundColor',
+})<TableHeadingCellProps>`
   background-color: ${({ theme, backgroundColor }) => (
     backgroundColor || theme.color.background.medium
   )};

@@ -35,7 +35,11 @@ export interface TableCellProps {
   children: ReactNode;
 }
 
-const StyledCell = styled.td<TableCellProps>`
+const StyledCell = styled.td.withConfig({
+  shouldForwardProp: (prop) => ![
+    'alignment', 'verticalAlignment', 'backgroundColor', 'variant',
+  ].includes(prop),
+})<TableCellProps>`
   border-left: ${fromTheme('border', 'light')};
   border-right: ${fromTheme('border', 'light')};
   font-size:  ${fromTheme('font', 'data', 'size')};
