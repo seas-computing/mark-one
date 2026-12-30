@@ -17,7 +17,9 @@ export interface FormProps {
 }
 
 const Form: FunctionComponent<PropsWithChildren<FormProps>> = styled
-  .form.attrs<FormProps>(
+  .form.withConfig({
+    shouldForwardProp: (prop) => prop !== 'submitHandler',
+  }).attrs<FormProps>(
   (props: FormProps) => ({
     id: props.id,
     'aria-label': props.label,
