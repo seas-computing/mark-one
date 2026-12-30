@@ -3,15 +3,59 @@ import {
   render, GetByText, BoundFunction, GetByBoundAttribute, AllByRole,
 } from 'test-utils';
 import convert from 'color-convert';
-import { strictEqual } from 'assert';
+import { deepStrictEqual, strictEqual } from 'assert';
+import { spy } from 'sinon';
 import { TEXT_VARIANT } from 'Theme';
-import TableCell, { ALIGN } from '../TableCell';
+import TableCell, { ALIGN, VALIGN } from '../TableCell';
 import TableBody from '../TableBody';
 import TableHead from '../TableHead';
 import TableHeadingCell from '../TableHeadingCell';
 import TableRow from '../TableRow';
+import TableRowHeadingCell from '../TableRowHeadingCell';
 import Table from '../Table';
 import MarkOneTheme from '../../Theme/MarkOneTheme';
+
+describe('Table style props', function () {
+  it('applies styles without forwarding their props to the DOM', function () {
+    const warn = spy(console, 'warn');
+    const error = spy(console, 'error');
+    const { container, getByText, getByTestId } = render(
+      <Table>
+        <TableHead isSticky data-testid="head">
+          <TableRow noHighlight>
+            <TableHeadingCell colSpan={2} backgroundColor="white">
+              Results
+            </TableHeadingCell>
+          </TableRow>
+        </TableHead>
+        <TableBody isScrollable>
+          <TableRow isStriped>
+            <TableRowHeadingCell scope="row" verticalAlignment={VALIGN.TOP}>
+              Score
+            </TableRowHeadingCell>
+            <TableCell verticalAlignment={VALIGN.BOTTOM}>42</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>
+    );
+    const styleProps = [
+      'isSticky', 'isScrollable', 'isStriped', 'noHighlight',
+      'verticalAlignment', 'alignment', 'backgroundColor', 'variant',
+    ];
+    const warnings = [...warn.args, ...error.args].filter((args) => (
+      styleProps.some((prop) => args.join(' ').includes(prop))
+    ));
+    deepStrictEqual(warnings, []);
+    styleProps.forEach((prop) => {
+      strictEqual(container.querySelector(`[${prop}]`), null, prop);
+    });
+    strictEqual(getByText('Results').getAttribute('colspan'), '2');
+    strictEqual(getByText('Score').getAttribute('scope'), 'row');
+    strictEqual(window.getComputedStyle(getByTestId('head')).position, 'sticky');
+    strictEqual(window.getComputedStyle(getByText('Score')).verticalAlign, 'top');
+    strictEqual(window.getComputedStyle(getByText('42')).verticalAlign, 'bottom');
+  });
+});
 
 describe('Table Components', function () {
   let getByText: BoundFunction<GetByText>;

@@ -12,7 +12,9 @@ export interface TableBodyProps {
   isScrollable?: boolean;
 }
 
-const StyledTableBody = styled.tbody<TableBodyProps>`
+const StyledTableBody = styled.tbody.withConfig({
+  shouldForwardProp: (prop) => prop !== 'isScrollable',
+})<TableBodyProps>`
   border: ${fromTheme('border', 'light')};
   overflow: ${({ isScrollable }) => (isScrollable ? 'scroll' : 'visible')};
 `;

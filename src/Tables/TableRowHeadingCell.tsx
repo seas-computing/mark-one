@@ -22,7 +22,11 @@ export interface TableRowHeadingCellProps {
   scope: 'row' | 'rowgroup' | 'auto';
 }
 
-const StyledTableRowHeadingCell = styled.th<TableRowHeadingCellProps>`
+const StyledTableRowHeadingCell = styled.th.withConfig({
+  shouldForwardProp: (prop) => ![
+    'alignment', 'verticalAlignment', 'backgroundColor',
+  ].includes(prop),
+})<TableRowHeadingCellProps>`
   border-left: ${fromTheme('border', 'light')};
   border-right: ${fromTheme('border', 'light')};
   font-weight: ${fromTheme('font', 'data', 'weight')};
